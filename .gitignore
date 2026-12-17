@@ -1,0 +1,15 @@
+# Build output
+build/
+FastExplorer.exe
+FastExplorer.exe.config
+
+# Visual Studio
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# Misc
+Thumbs.db
+desktop.ini

@@ -1,0 +1,24 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build with the in-box C# 5 compiler
+        shell: cmd
+        run: build.cmd
+
+      - name: Upload portable app
+        uses: actions/upload-artifact@v4
+        with:
+          name: FastExplorer-x64
+          path: |
+            build/FastExplorer.exe
+            build/FastExplorer.exe.config
